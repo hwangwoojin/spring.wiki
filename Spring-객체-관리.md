@@ -37,7 +37,7 @@ Groovy 코드로부터 객체 정보를 가져온다.
 
 @Bean Annotation은 기본적으로 하나의 싱글톤 객체를 생성한다. 그래서 Spring은 싱글톤 범위를 가지게 된다.
 
-```
+```java
 MyBean myBean1 = ctx.getBean("myBean", MyBean.claas);
 MyBean myBean2 = ctx.getBean("myBean", MyBean.claas);
 ```
