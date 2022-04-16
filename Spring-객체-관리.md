@@ -1,4 +1,4 @@
-# 인터페이스 종류
+# 인터페이스
 
 ## Container
 
@@ -32,3 +32,14 @@ XML 파일로부터 객체 정보를 가져온다.
 ### GenericGroovyApplicationContext
 
 Groovy 코드로부터 객체 정보를 가져온다.
+
+# 싱글톤
+
+@Bean Annotation은 기본적으로 하나의 싱글톤 객체를 생성한다. 그래서 Spring은 싱글톤 범위를 가지게 된다.
+
+```
+MyBean myBean1 = ctx.getBean("myBean", MyBean.claas);
+MyBean myBean2 = ctx.getBean("myBean", MyBean.claas);
+```
+
+위 코드에서 myBean1과 myBean2가 가리키는 객체는 같다.
