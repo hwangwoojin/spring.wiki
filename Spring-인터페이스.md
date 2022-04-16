@@ -10,7 +10,7 @@ Spring 가장 상위에 위치한 인터페이스이다. 객체 생성과 검색
 
 ### ApplicationContext
 
-BeanFactory 하위에 위치한 인터페이스이다. 메시지, 프로필, 환경 변수등을 처리한다.
+BeanFactory 하위에 위치한 인터페이스이다. BeanFactory 의 기능에 메시지, 프로필, 환경 변수등 추가적인 기능도 처리한다.
 
 ## Annotation, XML, Groovy 를 위한 인터페이스
 
