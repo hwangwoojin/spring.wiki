@@ -68,3 +68,19 @@ AOP에서 여러 객체에 공통적으로 적용되는 기능을 말한다. 수
 ### Around Advice
 
 메서드 실행 전, 후, 익셉션 발생 시점에 실행한다. Advice 중 다양한 시점에 삽입할 수 있어서 자주 사용된다.
+
+## Joinpoint
+
+Advice를 적용할 지점을 의미한다. Spring에서는 프록시로 AOP를 구현했기 때문에 메서드 호출시에만 적용 가능하다.
+
+## Pointcut
+
+실제 Advice가 적용되는 Joinpoint를 말한다. Joinpoint의 부분 집합이다. Spring에서는 정규 표현식이나 AspectJ를 사용해서 정의한다.
+
+## Weaving
+
+Advice를 핵심 코드에 사용하는 것을 말한다.
+
+# Spring AOP
+
+Spring에서는 Annotation을 사용해서 AOP를 사용할 수 있다. 
