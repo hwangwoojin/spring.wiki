@@ -87,7 +87,7 @@ Spring에서는 Annotation을 사용해서 AOP를 사용할 수 있다. Aspect�
 
 ```java
 @Aspect
-public class Aspect {
+public class ExecuteTimeAspect {
     @Pointcut("execution(public * aop ..*(..))")
     private void publicTarget() {
 
@@ -109,17 +109,44 @@ public class Aspect {
 
 @Aspect Annotation을 사용하면 Advice와 Pointcut을 사용할 수 있다. 위 코드에서 @Pointcut은 공통 기능을 사용할 대상에 사용되었다. 속성값은 aop라는 패키지와 그 하위에 있는 패키지의 public 메서드를 Pointcut으로 설정한다는 의미이다.
 
-@Around Annotation은 Around Advice를 사용할 대상에 사용되었다. @Around의 속성값으로는 공통 기능으로 publicTarget을 사용하겠다는 것을 의미한다. 파라미터로 주어진 ProceedingJoinPoint는 프록시 대상 객체를 실행시키기 위해 사용한다. getSignature, getTarget등의 메서드를 통해 호출한 메서드의 이름을 가져올 수도 있다.
+@Around Annotation은 Around Advice를 사용할 대상에 사용되었다. @Around의 속성값으로는 공통 기능으로 publicTarget을 사용하겠다는 것을 의미한다. 파라미터로 주어진 ProceedingJoinPoint는 프록시 대상 객체에 대한 정보를 가지고 있으며 proceed 메서드를 통해 실행시킬 수 있다. 그 외에도 getSignature, getTarget, getArgs 등의 메서드를 통해 호출한 메서드의 정보를 가져올 수도 있다.
 
-이렇게 구현한 Aspect 클래스를 사용하기 위해서는 설정 코드에서 @EnableAspectJautoProxy를 추가해주어야 한다. 이 Annotation은 @Aspect가 붙은 객체를 찾아서 @Pointcut 설정과 @Around 설정을 자동으로 사용해준다.
+구현한 Aspect 클래스를 사용하기 위해서는 설정 코드에서 @EnableAspectJAutoProxy를 추가해주어야 한다. 이 Annotation은 @Aspect가 붙은 객체를 찾아서 @Pointcut 설정과 @Around 설정을 자동으로 사용해준다.
 
 ```java
 @Configuration
 @EnableAspectJAutoProxy
 public class AppContext {
     @Bean
-    public Aspect aspect() {
-        return new Aspect();
+    public ExecuteTimeAspect executeTimeAspect() {
+        return new ExecuteTimeAspect();
     }
+}
+```
+
+@EnableAspectJautoProxy는 프록시를 생성할 때 인터페이스 기반으로 생성한다. 그래서 만약 Bean을 가져올 때 인터페이스가 아닌 클래스로 가져오게 되면 익셉션이 발생한다.
+
+```java
+@Aspect
+public class ExecuteTimeAspect implements ExecuteTime {
+
+}
+
+public class ExecuteTimeImpl implements ExecuteTime {
+
+}
+
+/* ... */
+
+ExecuteTimeImpl executeTime = ctx.getBean("executeTime", ExecuteTimeImpl); // 익셉션 발생
+```
+
+이 경우 @EnableAspectJAutoProxy에서 proxyTargetClass의 속성값을 설정해주면 인터페이스가 아닌 자바 클래스를 가져와서 프록시를 생성한다.
+
+```java
+@Configuration
+@EnableAspectAutoProxy(proxyTargetClass = true)
+public class AppContext {
+    /* ... */
 }
 ```
