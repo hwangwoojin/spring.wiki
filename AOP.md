@@ -88,7 +88,7 @@ Spring에서는 Annotation을 사용해서 AOP를 사용할 수 있다. Aspect�
 ```java
 @Aspect
 public class ExecuteTimeAspect {
-    @Pointcut("execution(public * aop ..*(..))")
+    @Pointcut("execution(public * aop..*(..))")
     private void publicTarget() {
 
     }
@@ -108,6 +108,14 @@ public class ExecuteTimeAspect {
 ```
 
 @Aspect Annotation을 사용하면 Advice와 Pointcut을 사용할 수 있다. 위 코드에서 @Pointcut은 공통 기능을 사용할 대상에 사용되었다. 속성값은 aop라는 패키지와 그 하위에 있는 패키지의 public 메서드를 Pointcut으로 설정한다는 의미이다.
+
+이때 Pointcut의 속성값을 execution 명시자라고 한다. 일반적으로 다음과 같은 규칙을 가지고 있다.
+
+```
+execution(수식어패턴? 리턴타입패턴 클래스이름패턴?메서드이름패턴(파라미터패턴))
+```
+
+수식어패턴은 public, protected 가 있다. 하지만 Spring AOP는 public에서만 사용한다. 각 패턴은 *을 이용해서 모든 값을 표현하고 ..을 이용해서 0개 이상이라는 의미를 표현한다. 위의 execution 패턴은 public, 모든 리턴 타입, aop 패키지의 모든 메서드, 파라미터에 대해서 Pointcut이 수행된다.
 
 @Around Annotation은 Around Advice를 사용할 대상에 사용되었다. @Around의 속성값으로는 공통 기능으로 publicTarget을 사용하겠다는 것을 의미한다. 파라미터로 주어진 ProceedingJoinPoint는 프록시 대상 객체에 대한 정보를 가지고 있으며 proceed 메서드를 통해 실행시킬 수 있다. 그 외에도 getSignature, getTarget, getArgs 등의 메서드를 통해 호출한 메서드의 정보를 가져올 수도 있다.
 
