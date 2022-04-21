@@ -83,4 +83,4 @@ Advice를 핵심 코드에 사용하는 것을 말한다.
 
 # Spring AOP
 
-Spring에서는 Annotation을 사용해서 AOP를 사용할 수 있다. 
+Spring에서는 Annotation을 사용해서 AOP를 사용할 수 있다. Aspect로 사용할 클래스에 @Aspect를 붙인다. 공통기능을 적용할 Pointcut에 @Pointcut을 붙인다. 그리고 공통 기능을 구현한 메서드에 @Around를 붙이면 된다.
