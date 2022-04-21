@@ -158,3 +158,19 @@ public class AppContext {
     /* ... */
 }
 ```
+
+Aspect는 하나의 Pointcut에 여러개가 적용될 수 있지만 순서가 보장되지는 않기 때문에 순서를 원한다면 @Order Annotation을 사용해야 한다.
+
+```java
+@Aspect
+@Order(1)
+public class Aspect1 {
+    /* ... */
+}
+
+@Aspect
+@Order(2)
+public class Aspect2 {
+    /* ... */
+}
+```
