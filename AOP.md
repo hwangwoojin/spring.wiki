@@ -83,4 +83,43 @@ Advice를 핵심 코드에 사용하는 것을 말한다.
 
 # Spring AOP
 
-Spring에서는 Annotation을 사용해서 AOP를 사용할 수 있다. Aspect로 사용할 클래스에 @Aspect를 붙인다. 공통기능을 적용할 Pointcut에 @Pointcut을 붙인다. 그리고 공통 기능을 구현한 메서드에 @Around를 붙이면 된다.
+Spring에서는 Annotation을 사용해서 AOP를 사용할 수 있다. Aspect로 사용할 클래스에 @Aspect를 붙인다. 공통기능을 적용할 Pointcut에 @Pointcut을 붙인다. 그리고 공통 기능을 구현한 메서드에 @Around를 붙이면 된다. 그러면 프록시는 Spring에서 자동으로 생성한다.
+
+```java
+@Aspect
+public class Aspect {
+    @Pointcut("execution(public * aop ..*(..))")
+    private void publicTarget() {
+
+    }
+
+    @Around("publicTarget()")
+    public Object measureTime(ProceedingJoinPoint) throws Throwable {
+        long start = System.nanoTime();
+        try {
+            Object result = joinPoint.proceed();
+            return result;
+        } finally {
+            long end = System.nanoTime();
+            /* ... */
+        }
+    }
+}
+```
+
+@Aspect Annotation을 사용하면 Advice와 Pointcut을 사용할 수 있다. 위 코드에서 @Pointcut은 공통 기능을 사용할 대상에 사용되었다. 속성값은 aop라는 패키지와 그 하위에 있는 패키지의 public 메서드를 Pointcut으로 설정한다는 의미이다.
+
+@Around Annotation은 Around Advice를 사용할 대상에 사용되었다. @Around의 속성값으로는 공통 기능으로 publicTarget을 사용하겠다는 것을 의미한다. 파라미터로 주어진 ProceedingJoinPoint는 프록시 대상 객체를 실행시키기 위해 사용한다. getSignature, getTarget등의 메서드를 통해 호출한 메서드의 이름을 가져올 수도 있다.
+
+이렇게 구현한 Aspect 클래스를 사용하기 위해서는 설정 코드에서 @EnableAspectJautoProxy를 추가해주어야 한다. 이 Annotation은 @Aspect가 붙은 객체를 찾아서 @Pointcut 설정과 @Around 설정을 자동으로 사용해준다.
+
+```java
+@Configuration
+@EnableAspectJAutoProxy
+public class AppContext {
+    @Bean
+    public Aspect aspect() {
+        return new Aspect();
+    }
+}
+```
