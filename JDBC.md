@@ -1,0 +1,50 @@
+# JDBC
+
+JDBC란 데이터베이스를 연결하고 작업하기 위한 인터페이스이다. 기존에 Spring 없이 JDBC를 사용해서 데이터베이스와 연결하기 위해서는 DriverManager와 Statement를 사용했다.
+
+```java
+Connection con = null;
+PreparedStatement st = null;
+ResultSet rs = null;
+String sql = "...";
+try {
+    con = DriverManager.getConnection(/* ... */);
+    st = con.preparedStatement(sql);
+    rs = st.executeQuery();
+    /* ... */
+} catch (SQLException e) {
+    /* ... */
+} finally {
+    rs.close();
+    st.close();
+    con.close();
+}
+```
+
+여기서 데이터베이스와의 연결을 초기화하고, 사용 후 소멸시키는 코드는 사실상 모든 코드에서 중복된다.
+
+# jdbcTemplate
+
+Spring에서는 이를 위해 JdbcTemplate을 제공한다. 아래와 같은 방식으로 사용할 수 있다.
+
+```java
+List<Member> results = jdbcTemplate.query(
+    "select * from user where name = ?",
+    new RowMapper<Member>() {
+        @Override
+        public Dto mapRow(ResultSet rs, int rowNum) throws SQLException {
+            return new Dto(/* ... */);
+        }
+    },
+    name
+);
+```
+
+또 기존 JDBC에서 트랜잭션 관리를 위해서 setAutoCommit, commit, rollback 등의 메서드를 사용한 것과 달리, Spring에서는 @Transaction Annotation을 사용하기만 하면 된다.
+
+```java
+@Transactional
+public void insert(User user) {
+    /* ... */
+}
+```
