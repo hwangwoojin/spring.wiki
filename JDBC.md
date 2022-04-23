@@ -119,7 +119,7 @@ long keyLongValue = keyValue.longValue();
 
 위 코드에서 pareparedStatement 메서드의 두번째 인자로 String 배열이 추가되었다. 이는 AUTO_INCREMENT되는 행의 이름을 지정해 준 것이다. 그러면 insert 실행 후 자동으로 증가한 ID 값을 keyHolder에서 가져올 수 있다.
 
-# Transaction
+# 트랜잭션
 
 기존 JDBC에서 트랜잭션 관리를 위해서 setAutoCommit, commit, rollback 등의 메서드를 직접 사용한 것과 달리, Spring에서는 @Transaction Annotation을 사용하기만 하면 된다.
 
@@ -152,6 +152,42 @@ public class AppContext {
 ```java
 @Transactional(rollbackFor = SQLException.class)
 public void method() {
+    /* ... */
+}
+```
+
+## 트랜잭션 전파
+
+```java
+@Transactional
+public method() {
+    method2();
+}
+
+public method2() {
+    /* ... */
+}
+```
+
+위 코드와 같이 @Transactional이 선언된 메서드 내부에서 @Transactional이 없는 메서드를 호출한 경우가 있다. 이 경우 method2도 method와 같은 트랜잭션 범위에서 실행된다. 이를 트랜잭션 전파라고 한다.
+
+```java
+@Transactional
+public method() {
+    method2();
+}
+
+@Transactional
+public method2() {
+    /* ... */
+}
+```
+
+위와 같은 경우도 있을 수 있는데, 이 경우 둘 다 같은 트랜잭션 범위에서 수행된다. 만약 method2만 별도의 트랜잭션 범위로 실행해주고 싶다면 속성값으로 propagation.REQUIRES_NEW를 주면 된다.
+
+```java
+@Transactional(propagation = propagation.REQUIRES_NEW)
+public method2() {
     /* ... */
 }
 ```
