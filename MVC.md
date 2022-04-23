@@ -1,0 +1,27 @@
+# Spring MVC
+
+Spring MVC가 동작하는 방식은 다음과 같다.
+
+1. 브라우저에서 사용자가 요청을 보낸다.
+2. 요청한 URL과 매칭되는 컨트롤러를 매핑한다.
+3. 컨트롤러에 처리 요청을 보내고, 컨트롤러에서 처리 한다.
+4. ViewResolver에서 View를 검색한다.
+5. 결과를 View로 생성해서 응답으로 보낸다.
+
+구체적으로는 다음과 같다.
+
+## 컨트롤러 매핑
+
+웹 브라우저에서 요청이 들어오면 이를 DispatcherServlet이 받아서 HandlerMapping Bean에 넘긴다. HandlerMapping Bean은 요청에 해당하는 컨트롤러를 찾아서 다시 DispatcherServlet에 보낸다.
+
+## 요청 처리
+
+DispatcherServlet은 매핑된 컨트롤러를 HandlerAdapter Bean에 보낸다. HandlerAdapter는 적절한 메서드를 호출해서 요청을 처리하고, 그 결과를 ModelAndView 객체로 만들어서 다시 DispatcherServlet에 보낸다.
+
+## View 생성
+
+DispatcherServlet은 ViewResolver에 ModelAndView를 넘긴다. ViewResolver는 ModelAndView 객체에서 컨트롤러가 반환해야하는 View 객체를 찾거나 생성해서 다시 DispatcherServlet에 넘긴다. JSP를 실행하는 경우 ViewResolver는 매번 새로운 View 객체를 생성해서 반환한다.
+
+## 응답 결과 생성
+
+DispatcherServlet은 생성된 View 객체에서 응답 결과를 생성하고 반환한다.
