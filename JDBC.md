@@ -40,6 +40,18 @@ List<Member> results = jdbcTemplate.query(
 );
 ```
 
+총 row 반환과 같이 배열이 아닌 하나의 객체만 반환하는 경우 queryForObject를 사용할 수 있다.
+
+```java
+public int count() {
+    int count = jdbcTemplate.queryForObject(
+        "select count(*) from user",
+        Integer.class
+    );
+    return count;
+}
+```
+
 또 기존 JDBC에서 트랜잭션 관리를 위해서 setAutoCommit, commit, rollback 등의 메서드를 사용한 것과 달리, Spring에서는 @Transaction Annotation을 사용하기만 하면 된다.
 
 ```java
