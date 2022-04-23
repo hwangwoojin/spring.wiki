@@ -58,8 +58,6 @@ public int count() {
 }
 ```
 
-또 기존 JDBC에서 트랜잭션 관리를 위해서 setAutoCommit, commit, rollback 등의 메서드를 사용한 것과 달리, Spring에서는 @Transaction Annotation을 사용하기만 하면 된다.
-
 ## update
 
 insert, update, delete 쿼리는 update 메서드를 사용한다.
@@ -121,9 +119,30 @@ long keyLongValue = keyValue.longValue();
 
 위 코드에서 pareparedStatement 메서드의 두번째 인자로 String 배열이 추가되었다. 이는 AUTO_INCREMENT되는 행의 이름을 지정해 준 것이다. 그러면 insert 실행 후 자동으로 증가한 ID 값을 keyHolder에서 가져올 수 있다.
 
+# Transaction
+
+기존 JDBC에서 트랜잭션 관리를 위해서 setAutoCommit, commit, rollback 등의 메서드를 직접 사용한 것과 달리, Spring에서는 @Transaction Annotation을 사용하기만 하면 된다.
+
 ```java
 @Transactional
 public void insert(User user) {
     /* ... */
 }
 ```
+
+@Transactional Annotation으로 묶인 메서드는 하나의 트랜잭션으로 관리된다. @Transactional을 사용하기 위해서는 설정 Bean에서 @EnableTransactionManagement를 사용해주어야 한다.
+
+```java
+@Configuration
+@EnableTransactionManagement
+public class AppContext {
+    @Bean
+    public PlatformTransactionManager() {
+        DataSourceTransactionManager tm = new DataSourceTransactionManager();
+        tm.setDataSource(dataSource());
+        return tm;
+    }
+}
+```
+
+PlatformTransactionManager는 Spring의 트랜잭션 인터페이스이다. DB와 상관없이 트랜잭션을 처리하기 위해 사용한다.
