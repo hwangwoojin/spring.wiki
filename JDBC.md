@@ -94,6 +94,33 @@ public void update(User user) {
 }
 ```
 
+## KeyHolder
+
+KeyHolder는 insert시 AUTO_INCREMENT되는 행의 값을 구하기 위해 사용할 수 있다.
+
+```java
+KeyHolder keyHolder = new GeneratedKeyHolder();
+
+jdbcTemplate.update(
+    new PreparedStatementCreator() {
+        @Override
+        public PreparedStatement createPreparedStatement(Connection con) throws SQLException {
+            PreparedStatement st = con.preparedStatement(
+                "insert into ...",
+                new String[] {"ID"} 
+            );
+            /* ... */
+        }
+    },
+    keyHolder
+);
+
+Number keyValue = keyHolder.getKey();
+long keyLongValue = keyValue.longValue();
+```
+
+위 코드에서 pareparedStatement 메서드의 두번째 인자로 String 배열이 추가되었다. 이는 AUTO_INCREMENT되는 행의 이름을 지정해 준 것이다. 그러면 insert 실행 후 자동으로 증가한 ID 값을 keyHolder에서 가져올 수 있다.
+
 ```java
 @Transactional
 public void insert(User user) {
