@@ -145,7 +145,7 @@ public class AppContext {
 }
 ```
 
-PlatformTransactionManager는 Spring의 트랜잭션 인터페이스이다. DB와 상관없이 트랜잭션을 처리하기 위해 사용하며 AOP를 사용하여 트랜잭션의 공통 기능을 사용할 수 있도록 한다. 즉 프록시를 생성해서 실제 기능이 성공적으로 동작한 경우에만 커밋하고, 그렇지 않은 경우는 다시 롤백할 수 있도록 한다.
+@Transactional에서 별다른 속성값을 부여하지 않은 경우 Spring에서 PlatformTransactionManager 타입의 빈을 찾아서 자동으로 사용한다. PlatformTransactionManager는 Spring의 트랜잭션 인터페이스이다. DB와 상관없이 트랜잭션을 처리하기 위해 사용하며 AOP를 사용하여 트랜잭션의 공통 기능을 사용할 수 있도록 한다. 즉 프록시를 생성해서 실제 기능이 성공적으로 동작한 경우에만 커밋하고, 그렇지 않은 경우는 다시 롤백할 수 있도록 한다.
 
 트랜잭션 롤백의 경우 RuntimeException이 발생할 때 수행된다. DB 연동이 되지 않을때 발생하는 DataAccessException의 경우 RuntimeException을 상속받기 때문에 롤백이 수행된다. 그러나 SQLException의 경우 RuntimeException을 상속받지 않아서 롤백이 수행되지 않는다. 이 경우 아래와 같이 처리해주어야 한다.
 
