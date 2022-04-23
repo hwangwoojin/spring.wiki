@@ -73,6 +73,27 @@ public void update(User user) {
 }
 ```
 
+## PreparedStatementCreator
+
+jdbcTemplate의 update 메서드에서 쿼리 대신 PreparedStatement를 사용하고 싶다면 PreparedStatementCreator 인터페이스를 사용하면 된다.
+
+```java
+public void update(User user) {
+    jdbcTemplate.update(
+        new PreparedStatementCreator() {
+            @Override
+            public PreparedStatement createpreparedStatement(Connection con) throws SQLException {
+                PreparedStatement st = con.preparedStatement("insert into user (email, password, name) values (?, ?, ?)");
+                st.setString(1, user.getEmail());
+                st.setstring(2, user.getPassword());
+                st.setstring(3, usesr.getName());
+                return st;
+            }
+        }
+    );
+}
+```
+
 ```java
 @Transactional
 public void insert(User user) {
