@@ -25,3 +25,24 @@ DispatcherServlet은 ViewResolver에 ModelAndView를 넘긴다. ViewResolver는 
 ## 응답 결과 생성
 
 DispatcherServlet은 생성된 View 객체에서 응답 결과를 생성하고 반환한다.
+
+# 메서드
+
+@GetMapping, @PostMapping Annotation을 통해 어떤 방식의 요청을 처리할지를 설정할 수 있다. 이외에도 @PutMapping, @PatchMapping 등도 존재한다. 컨트롤러에 들어오는 요청의 정보를 가져오기 위해서는 HttpServletRequest 파라미터를 사용하면 된다.
+
+```java
+@PostMapping("/login")
+public String login(HttpServletRequest request) {
+    String name = request.getParameter("name");
+    /* ... */
+}
+```
+
+또는 @RequestParam Annotation을 사용할 수도 있다.
+
+```java
+@PostMapping("/login")
+public String login(@RequestParam(value = "name", defaultValue = false) Sting name) {
+   /* ... */
+}
+```
