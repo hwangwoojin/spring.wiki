@@ -61,6 +61,25 @@ public String login(RegisterRequest request) {
 
 RegisterRequest 객체는 Dto 객체와 유사한 역할을 한다. 즉 파라미터로 넘겨줬을 때 세터 메서드를 통해 자동으로 값이 할당될 수 있도록 한다.
 
+이 RegisterRequest 객체는 jsp 파일에서도 사용할 수 있다. 이 때 이름은 가장 앞글자만 소문자로 바꾼 registerRequest이다.
+
+```java
+${registerRequest.name}
+```
+
+만약 registerRequest 말고 다른 이름을 사용하고 싶다면 @ModelAttribute를 사용해주면 된다.
+
+```java
+@PostMapping
+public String login(@ModelAttribute("myRegReq") RegisterRequest request) {
+    /* ... */
+}
+```
+
+이 경우 jsp에서 myRegReq를 통해 파라미터 값에 접근할 수 있다.
+
+만약 
+
 ## 리다이렉트
 
 컨트롤러 메서드에서 반환값을 redirect: 로 시작하게되면 나머지 경로의 주소로 리다이렉트한다.
