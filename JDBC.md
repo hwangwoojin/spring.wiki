@@ -27,6 +27,10 @@ try {
 
 Spring에서는 이를 위해 JdbcTemplate을 제공한다. 아래와 같은 방식으로 사용할 수 있다.
 
+## query
+
+select 문의 경우 query를 사용한다.
+
 ```java
 List<Member> results = jdbcTemplate.query(
     "select * from user where name = ?",
@@ -39,6 +43,8 @@ List<Member> results = jdbcTemplate.query(
     name
 );
 ```
+
+## queryForObject
 
 총 row 반환과 같이 배열이 아닌 하나의 객체만 반환하는 경우 queryForObject를 사용할 수 있다.
 
@@ -53,6 +59,19 @@ public int count() {
 ```
 
 또 기존 JDBC에서 트랜잭션 관리를 위해서 setAutoCommit, commit, rollback 등의 메서드를 사용한 것과 달리, Spring에서는 @Transaction Annotation을 사용하기만 하면 된다.
+
+## update
+
+insert, update, delete 쿼리는 update 메서드를 사용한다.
+
+```java
+public void update(User user) {
+    jdbcTemplate.update(
+        "update user set name = ?, password = ? where email = ?",
+        user.getName(), user.getPassword(), user.getEmail()
+    );
+}
+```
 
 ```java
 @Transactional
