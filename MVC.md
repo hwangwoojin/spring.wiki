@@ -90,3 +90,30 @@ public class method() {
     return "redirect:/login";
 }
 ```
+
+## 단순한 컨트롤러
+
+만약 특정 view만 호출하는 단순한 컨트롤러의 경우 아래와 같은 코드이다.
+
+```java
+@Controller
+public class MainController {
+    @RequestMapping("/main")
+    public String main() {
+        return "main";
+    }
+}
+```
+
+이 코드의 경우 단순히 요청 경로와 View의 이름만 연결해주고 있다. 이는 addViewControllers 메서드를 통해 불필요한 컨트롤러를 없애줄 수 있다.
+
+```java
+@Configuration
+@EnableWebMvc
+public class MvcConfig implements WebMvcConfigure {
+    @Override
+    public void addViewControllers(ViewControllerRegistry registry) {
+        registry.addViewController("/main").setViewName("main");
+    }
+}
+```
