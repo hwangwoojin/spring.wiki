@@ -26,7 +26,9 @@ DispatcherServlet은 ViewResolver에 ModelAndView를 넘긴다. ViewResolver는 
 
 DispatcherServlet은 생성된 View 객체에서 응답 결과를 생성하고 반환한다.
 
-# 메서드
+# Spring 컨트롤러
+
+## 메서드
 
 @GetMapping, @PostMapping Annotation을 통해 어떤 방식의 요청을 처리할지를 설정할 수 있다. 이외에도 @PutMapping, @PatchMapping 등도 존재한다. 컨트롤러에 들어오는 요청의 정보를 가져오기 위해서는 HttpServletRequest 파라미터를 사용하면 된다.
 
@@ -44,5 +46,28 @@ public String login(HttpServletRequest request) {
 @PostMapping("/login")
 public String login(@RequestParam(value = "name", defaultValue = false) Sting name) {
    /* ... */
+}
+```
+
+이런 방식의 경우 파라미터 갯수가 늘어날수록 코드도 길어진다. 이를 위해서는 커맨드 객체인 RegisterRequest를 사용할 수 있다.
+
+```java
+@PostMapping
+public String login(RegisterRequest request) {
+    User user = new User(request);
+    /* ... */
+}
+```
+
+RegisterRequest 객체는 Dto 객체와 유사한 역할을 한다. 즉 파라미터로 넘겨줬을 때 세터 메서드를 통해 자동으로 값이 할당될 수 있도록 한다.
+
+## 리다이렉트
+
+컨트롤러 메서드에서 반환값을 redirect: 로 시작하게되면 나머지 경로의 주소로 리다이렉트한다.
+
+```java
+@GetMapping()
+public class method() {
+    return "redirect:/login";
 }
 ```
